@@ -55,6 +55,15 @@ h2{font-size:clamp(28px,4vw,38px);line-height:1.15;letter-spacing:-.025em;font-w
 .band h2{color:#fff;font-size:clamp(24px,3.4vw,32px)}
 .band p{margin-top:8px;color:#b9d2c6}
 .band a{background:#fff;color:var(--green);font-weight:600;text-decoration:none;padding:14px 22px;border-radius:8px;white-space:nowrap}
+.src{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);max-width:520px}
+.src select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.watch{padding:80px 0 0}
+.watch h2{margin-bottom:22px}
+.player{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--green);border:0;padding:0;cursor:pointer}
+.player img{width:100%;height:100%;object-fit:cover;display:block}
+.player span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.player span:after{content:"";position:absolute;left:31px;top:24px;border-left:22px solid var(--green);border-top:14px solid transparent;border-bottom:14px solid transparent}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:820px){.hero{padding:64px 0 56px}.facts{grid-template-columns:1fr 1fr}.facts div{border-bottom:1px solid var(--line)}.facts div:nth-child(2n){border-right:0}.facts div:nth-child(n+3){border-bottom:0}.facts div:nth-child(3){padding-left:0}.split{grid-template-columns:1fr;gap:40px;padding:60px 0}.band .wrap{flex-direction:column;align-items:flex-start}form{flex-direction:column}}
 </style>
@@ -69,13 +78,16 @@ footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify
   <main id="top" class="hero">
     <p class="eyebrow">Windows 11 &middot; Launching 20 December 2026</p>
     <h1>Hold fast to the work that matters.</h1>
-    <p class="lead">Vow is a distraction blocker that runs at the operating system level. It shuts distracting sites in every browser and closes the apps you lock, then keeps them closed.</p>
+    <p class="lead">Vow locks Instagram, YouTube, Reddit and your games across your whole Windows 11 PC, so the study or work session you planned actually happens. It covers every browser and every app, and it stays locked until your timer ends.</p>
 
     <form id="f" novalidate>
       <input type="email" id="email" placeholder="Email address" autocomplete="email" inputmode="email" aria-label="Email address" required>
       <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit" id="go">Join the waitlist</button>
     </form>
+    <div class="src" id="srcrow"><label for="src">Where did you find Vow?</label>
+      <select id="src"><option value="">Choose one (optional)</option><option>YouTube Shorts</option><option>YouTube trailer</option><option>A friend</option><option>Instagram</option><option>Somewhere else</option></select>
+    </div>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
     <div class="done" id="done"><h3>You are on the list.</h3><p>One email on launch day with the download link.</p></div>
     <p class="note" id="note">One email at launch. Nothing else.</p>
@@ -89,6 +101,11 @@ footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify
     <div><b>Every browser</b><span>Hosts file with a DoH shield.</span></div>
     <div><b>Hard Mode</b><span>Survives Task Manager and reboots.</span></div>
   </div>
+
+  <section class="watch" aria-label="Trailer">
+    <h2>See it in under two minutes.</h2>
+    <button class="player" id="play" type="button" aria-label="Play the Vow trailer"><img src="trailer-thumb.jpg" alt="Vow trailer: Task Manager can't stop it" loading="lazy" width="1280" height="720"><span></span></button>
+  </section>
 
   <section class="split">
     <div>
@@ -120,7 +137,12 @@ footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify
   var FORM="https://docs.google.com/forms/d/e/1FAIpQLSfYrveKGdlMCIbjdVa88IUsiX52rKHydGPnT3uAFGxhWUykzQ/formResponse";
   var ENTRY="entry.1111650885";
   var f=document.getElementById("f"),em=document.getElementById("email"),msg=document.getElementById("msg"),go=document.getElementById("go"),done=document.getElementById("done"),note=document.getElementById("note");
-  function show(){f.style.display="none";msg.style.display="none";note.style.display="none";done.style.display="block"}
+  var SRC="entry.309592236",sel=document.getElementById("src"),ref="";
+  try{ref=(new URLSearchParams(location.search).get("ref")||"").slice(0,30).replace(/[^\w-]/g,"")}catch(e){}
+  if(/short/i.test(ref))sel.value="YouTube Shorts";else if(/trailer/i.test(ref))sel.value="YouTube trailer";
+  var pl=document.getElementById("play");
+  pl.addEventListener("click",function(){pl.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/suXsZNDrNwY?autoplay=1&rel=0" title="Vow trailer" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';pl.style.cursor="default"});
+  function show(){document.getElementById("srcrow").style.display="none";f.style.display="none";msg.style.display="none";note.style.display="none";done.style.display="block"}
   try{if(localStorage.getItem("vow_waitlist")==="1")show()}catch(e){}
   f.addEventListener("submit",function(e){
     e.preventDefault();msg.textContent="";
@@ -129,6 +151,7 @@ footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){msg.textContent="Enter a valid email address.";em.focus();return}
     go.disabled=true;go.textContent="Joining...";
     var b=new URLSearchParams();b.append(ENTRY,v);
+    var where=[sel.value,ref?"ref="+ref:""].filter(Boolean).join(" | ");if(where)b.append(SRC,where);
     fetch(FORM,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:b.toString()})
       .then(function(){try{localStorage.setItem("vow_waitlist","1")}catch(e){}show()})
       .catch(function(){go.disabled=false;go.textContent="Join the waitlist";msg.textContent="Something went wrong. Try again."});

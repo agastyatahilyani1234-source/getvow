@@ -139,7 +139,8 @@ footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify
   var f=document.getElementById("f"),em=document.getElementById("email"),msg=document.getElementById("msg"),go=document.getElementById("go"),done=document.getElementById("done"),note=document.getElementById("note");
   var SRC="entry.309592236",sel=document.getElementById("src"),ref="";
   try{ref=(new URLSearchParams(location.search).get("ref")||"").slice(0,30).replace(/[^\w-]/g,"")}catch(e){}
-  if(/short/i.test(ref))sel.value="YouTube Shorts";else if(/trailer/i.test(ref))sel.value="YouTube trailer";
+  try{var seg=location.pathname.replace(/^\/+|\/+$/g,"").split("/")[0].toLowerCase();if(!ref&&/^[a-z0-9-]{1,30}$/.test(seg)&&seg!=="index")ref=seg}catch(e){}
+  if(ref==="yt"||/short/i.test(ref))sel.value="YouTube Shorts";else if(/trailer/i.test(ref))sel.value="YouTube trailer";
   var pl=document.getElementById("play");
   pl.addEventListener("click",function(){pl.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/suXsZNDrNwY?autoplay=1&rel=0" title="Vow trailer" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';pl.style.cursor="default"});
   function show(){document.getElementById("srcrow").style.display="none";f.style.display="none";msg.style.display="none";note.style.display="none";done.style.display="block"}

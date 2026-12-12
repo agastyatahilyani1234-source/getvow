@@ -76,14 +76,14 @@ footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify
   </header>
 
   <main id="top" class="hero">
-    <p class="eyebrow">Windows 11 &middot; Launching 20 December 2026</p>
+    <p class="eyebrow">Free on Windows 11 &middot; Launching 20 December 2026</p>
     <h1>Hold fast to the work that matters.</h1>
     <p class="lead">Vow locks Instagram, YouTube, Reddit and your games across your whole Windows 11 PC, so the study or work session you planned actually happens. It covers every browser and every app, and it stays locked until your timer ends.</p>
 
     <form id="f" novalidate>
       <input type="email" id="email" placeholder="Email address" autocomplete="email" inputmode="email" aria-label="Email address" required>
       <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" id="go">Join the waitlist</button>
+      <button type="submit" id="go">Join the free waitlist</button>
     </form>
     <div class="src" id="srcrow"><label for="src">Where did you find Vow?</label>
       <select id="src"><option value="">Choose one (optional)</option><option>YouTube Shorts</option><option>YouTube trailer</option><option>A friend</option><option>Instagram</option><option>Somewhere else</option></select>
@@ -155,7 +155,7 @@ footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify
     var where=[sel.value,ref?"ref="+ref:""].filter(Boolean).join(" | ");if(where)b.append(SRC,where);
     fetch(FORM,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:b.toString()})
       .then(function(){try{localStorage.setItem("vow_waitlist","1")}catch(e){}show()})
-      .catch(function(){go.disabled=false;go.textContent="Join the waitlist";msg.textContent="Something went wrong. Try again."});
+      .catch(function(){go.disabled=false;go.textContent="Join the free waitlist";msg.textContent="Something went wrong. Try again."});
   });
 })();
 </script>

@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vow | Distraction blocker for Windows 11</title>
-<meta name="description" content="Vow is an offline distraction blocker for Windows 11. It blocks sites in every browser and closes apps you have locked. Launching December 20, 2026.">
-<meta property="og:title" content="Vow | Distraction blocker for Windows 11">
-<meta property="og:description" content="Offline, no account, hard to quit. Launching December 20, 2026. Join the waitlist.">
+<title>Vow | Lock your whole PC before it costs you something</title>
+<meta name="description" content="Vow is a free Windows 11 app that locks the sites and apps you choose, in every browser, until your time is up. Out on 20 December 2026. Join the waitlist and we email you the download link.">
+<meta property="og:title" content="Vow | Lock your whole PC before it costs you something">
+<meta property="og:description" content="Free Windows 11 app. Out on 20 December. Join the waitlist and we email you the download link.">
+<meta property="og:image" content="https://i.ytimg.com/vi/suXsZNDrNwY/maxresdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b3d2e">
 <link rel="icon" href="https://yt3.googleusercontent.com/MFeDifdR63sq6GGYhtHJlcVCJuSbmLNzJAh7O2rnsYKdWK52TuyHUpdMLyQUnh6gbFh3BcUeyw=s64-c-k-c0x00ffffff-no-rj">
@@ -110,7 +112,7 @@ footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify
   <section class="split">
     <div>
       <h2>Extensions are two clicks from off.</h2>
-      <p>Vow works below the browser, so there is no switch to flip in the moment you most want to. Choose Normal, Timeout or Hard Mode, depending on how much you trust yourself today.</p>
+      <p>Vow works below the browser, so there is no switch to flip in the moment you most want to. You make the promise when you are calm, and Vow keeps it when you are not.</p>
     </div>
     <div class="list" aria-hidden="true">
       <div>Instagram<em>Locked</em></div>
@@ -144,7 +146,9 @@ footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify
   try{ref=(new URLSearchParams(location.search).get("ref")||"").slice(0,30).replace(/[^\w-]/g,"")}catch(e){}
   try{var seg=location.pathname.replace(/^\/+|\/+$/g,"").split("/")[0].toLowerCase();if(!ref&&/^[a-z0-9-]{1,30}$/.test(seg)&&seg!=="index")ref=seg}catch(e){}
   if(ref==="yt"||/short/i.test(ref))sel.value="YouTube Shorts";else if(/trailer/i.test(ref))sel.value="YouTube trailer";
-  if(/^https:\/\//.test(DOWNLOAD)){
+  // The switch only takes effect from midnight IST on launch day, so setting it early does no harm.
+  var LIVE=/^https:\/\//.test(DOWNLOAD)&&Date.now()>=Date.parse("2026-12-20T00:00:00+05:30");
+  if(LIVE){
     var a=document.createElement("a");a.href=DOWNLOAD;a.textContent="Download Vow for Windows, free";a.id="dl";
     a.style.cssText="display:inline-block;margin:6px 0 16px;padding:15px 24px;background:var(--green);color:#fff;border-radius:8px;font-weight:600;text-decoration:none";
     f.parentNode.insertBefore(a,f);
@@ -166,7 +170,7 @@ footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify
     var where=[sel.value,ref?"ref="+ref:""].filter(Boolean).join(" | ");if(where)b.append(SRC,where);
     fetch(FORM,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:b.toString()})
       .then(function(){try{localStorage.setItem("vow_waitlist","1")}catch(e){}show()})
-      .catch(function(){go.disabled=false;go.textContent=/^https:\/\//.test(DOWNLOAD)?"Email me the link":"Join the free waitlist";msg.textContent="Something went wrong. Try again."});
+      .catch(function(){go.disabled=false;go.textContent=LIVE?"Email me the link":"Join the free waitlist";msg.textContent="Something went wrong. Try again."});
   });
 })();
 </script>

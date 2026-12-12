@@ -136,11 +136,22 @@ footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify
 (function(){
   var FORM="https://docs.google.com/forms/d/e/1FAIpQLSfYrveKGdlMCIbjdVa88IUsiX52rKHydGPnT3uAFGxhWUykzQ/formResponse";
   var ENTRY="entry.1111650885";
+  // Launch switch: on 20 December put the Windows download address here (https only). The page then offers the
+  // download on a PC and, on a phone, still takes an email so the link can be opened later on the PC.
+  var DOWNLOAD="";
   var f=document.getElementById("f"),em=document.getElementById("email"),msg=document.getElementById("msg"),go=document.getElementById("go"),done=document.getElementById("done"),note=document.getElementById("note");
   var SRC="entry.309592236",sel=document.getElementById("src"),ref="";
   try{ref=(new URLSearchParams(location.search).get("ref")||"").slice(0,30).replace(/[^\w-]/g,"")}catch(e){}
   try{var seg=location.pathname.replace(/^\/+|\/+$/g,"").split("/")[0].toLowerCase();if(!ref&&/^[a-z0-9-]{1,30}$/.test(seg)&&seg!=="index")ref=seg}catch(e){}
   if(ref==="yt"||/short/i.test(ref))sel.value="YouTube Shorts";else if(/trailer/i.test(ref))sel.value="YouTube trailer";
+  if(/^https:\/\//.test(DOWNLOAD)){
+    var a=document.createElement("a");a.href=DOWNLOAD;a.textContent="Download Vow for Windows, free";a.id="dl";
+    a.style.cssText="display:inline-block;margin:6px 0 16px;padding:15px 24px;background:var(--green);color:#fff;border-radius:8px;font-weight:600;text-decoration:none";
+    f.parentNode.insertBefore(a,f);
+    document.querySelector(".eyebrow").textContent="Free Windows 11 app \u00b7 Out now";
+    go.textContent="Email me the link";note.textContent="On your phone? Leave your email and open the link on your PC.";
+    var dn=document.querySelector("#done p");if(dn)dn.textContent="Check your inbox on your PC for the download link.";
+  }
   var pl=document.getElementById("play");
   pl.addEventListener("click",function(){pl.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/suXsZNDrNwY?autoplay=1&rel=0" title="Vow trailer" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';pl.style.cursor="default"});
   function show(){document.getElementById("srcrow").style.display="none";f.style.display="none";msg.style.display="none";note.style.display="none";done.style.display="block"}
@@ -155,7 +166,7 @@ footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify
     var where=[sel.value,ref?"ref="+ref:""].filter(Boolean).join(" | ");if(where)b.append(SRC,where);
     fetch(FORM,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:b.toString()})
       .then(function(){try{localStorage.setItem("vow_waitlist","1")}catch(e){}show()})
-      .catch(function(){go.disabled=false;go.textContent="Join the free waitlist";msg.textContent="Something went wrong. Try again."});
+      .catch(function(){go.disabled=false;go.textContent=/^https:\/\//.test(DOWNLOAD)?"Email me the link":"Join the free waitlist";msg.textContent="Something went wrong. Try again."});
   });
 })();
 </script>

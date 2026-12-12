@@ -149,22 +149,33 @@ footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify
   if(ref==="yt"||/short/i.test(ref))sel.value="YouTube Shorts";else if(/trailer/i.test(ref))sel.value="YouTube trailer";else if(ref==="f")sel.value="A friend";
   // The switch only takes effect from midnight IST on launch day, so setting it early does no harm.
   var LIVE=/^https:\/\//.test(DOWNLOAD)&&Date.now()>=Date.parse("2026-12-20T00:00:00+05:30");
+  if(!LIVE&&Date.now()>=Date.parse("2026-12-20T00:00:00+05:30")){
+    // launch day came before the download address: keep taking emails, but stop counting down to a past date
+    document.querySelector(".eyebrow").textContent="Free Windows 11 app \u00b7 Out very soon";
+    note.textContent="One email when the download is ready. Nothing else.";
+    var bp0=document.querySelector(".band p");if(bp0)bp0.textContent="The download is nearly ready.";
+  }
   if(LIVE){
     var a=document.createElement("a");a.href=DOWNLOAD;a.textContent="Download Vow for Windows, free";a.id="dl";
     a.style.cssText="display:inline-block;margin:6px 0 16px;padding:15px 24px;background:var(--green);color:#fff;border-radius:8px;font-weight:600;text-decoration:none";
     f.parentNode.insertBefore(a,f);
     document.querySelector(".eyebrow").textContent="Free Windows 11 app \u00b7 Out now";
-    var phone=/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);
+    var phone=/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+    document.querySelector(".lead").textContent="Vow locks the games, sites and apps that eat your nights across every browser and app on your Windows PC, and keeps them locked until the time you set. It is free.";
+    var bh=document.querySelector(".band h2"),bp=document.querySelector(".band p"),ba=document.querySelector(".band a");
+    if(bh)bh.textContent="Vow is out.";if(bp)bp.textContent="Free for Windows 11.";if(ba)ba.textContent="Get Vow";
     if(phone){
       // nobody emails the link automatically after launch, so a phone visitor sends it to themselves instead
       var s=document.createElement("button");s.type="button";s.textContent="Send the link to my PC";s.id="share";
       s.style.cssText="display:block;margin:0 0 16px";f.parentNode.insertBefore(s,f);
       s.addEventListener("click",function(){
-        var u=location.origin+"/",t="Vow for Windows, free: "+u;
-        if(navigator.share){navigator.share({title:"Vow",text:"Vow for Windows, free",url:u}).catch(function(){});}
-        else if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){s.textContent="Link copied. Paste it into a chat with yourself."});}
+        var u=location.origin+"/yt",t="Vow for Windows, free: "+u;
+        function mail(){location.href="mailto:?subject="+encodeURIComponent("Vow for my PC")+"&body="+encodeURIComponent(t)}
+        if(navigator.share){navigator.share({title:"Vow",text:"Vow for Windows, free",url:u}).catch(function(e){if(!e||e.name!=="AbortError")mail()})}
+        else if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){s.textContent="Link copied. Paste it into a chat with yourself."},mail)}
+        else mail();
       });
-      a.style.display="none";
+      a.style.display="none";f.style.display="none";document.getElementById("srcrow").style.display="none";
     }
     go.textContent="Join the email list";note.textContent=phone?"Vow runs on Windows PCs. Send the link to yourself and open it there.":"One email when there is news. Nothing else.";
     var dn=document.querySelector("#done p");if(dn)dn.textContent="Thanks. Download Vow on your PC from this page.";

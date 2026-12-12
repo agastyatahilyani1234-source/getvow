@@ -161,6 +161,8 @@ footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify
     f.parentNode.insertBefore(a,f);
     document.querySelector(".eyebrow").textContent="Free Windows 11 app \u00b7 Out now";
     var phone=/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+    var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute("content","Vow is a free Windows 11 app that locks the sites and apps you choose, in every browser, until your time is up. Out now.");
+    var od=document.querySelector('meta[property="og:description"]');if(od)od.setAttribute("content","Free Windows 11 app. Out now.");
     document.querySelector(".lead").textContent="Vow locks the games, sites and apps that eat your nights across every browser and app on your Windows PC, and keeps them locked until the time you set. It is free.";
     var bh=document.querySelector(".band h2"),bp=document.querySelector(".band p"),ba=document.querySelector(".band a");
     if(bh)bh.textContent="Vow is out.";if(bp)bp.textContent="Free for Windows 11.";if(ba)ba.textContent="Get Vow";
@@ -169,7 +171,7 @@ footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify
       var s=document.createElement("button");s.type="button";s.textContent="Send the link to my PC";s.id="share";
       s.style.cssText="display:block;margin:0 0 16px";f.parentNode.insertBefore(s,f);
       s.addEventListener("click",function(){
-        var u=location.origin+"/yt",t="Vow for Windows, free: "+u;
+        var u=location.origin+"/"+(ref||"yt"),t="Vow for Windows, free: "+u;
         function mail(){location.href="mailto:?subject="+encodeURIComponent("Vow for my PC")+"&body="+encodeURIComponent(t)}
         if(navigator.share){navigator.share({title:"Vow",text:"Vow for Windows, free",url:u}).catch(function(e){if(!e||e.name!=="AbortError")mail()})}
         else if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){s.textContent="Link copied. Paste it into a chat with yourself."},mail)}

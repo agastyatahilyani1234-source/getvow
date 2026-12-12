@@ -69,6 +69,7 @@ h2{font-size:clamp(28px,4vw,38px);line-height:1.15;letter-spacing:-.025em;font-w
 footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:820px){.hero{padding:64px 0 56px}.facts{grid-template-columns:1fr 1fr}.facts div{border-bottom:1px solid var(--line)}.facts div:nth-child(2n){border-right:0}.facts div:nth-child(n+3){border-bottom:0}.facts div:nth-child(3){padding-left:0}.split{grid-template-columns:1fr;gap:40px;padding:60px 0}.band .wrap{flex-direction:column;align-items:flex-start}form{flex-direction:column}}
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -131,7 +132,7 @@ footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify
 </div>
 
 <div class="wrap">
-  <footer><span>&copy; 2026 Vow</span><a href="https://www.youtube.com/@getvow" rel="noopener">@getvow on YouTube</a></footer>
+  <footer><span>&copy; 2026 Vow &middot; <a href="/privacy.html">Privacy</a></span><a href="https://www.youtube.com/@getvow" rel="noopener">@getvow on YouTube</a></footer>
 </div>
 
 <script>
@@ -145,7 +146,7 @@ footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify
   var SRC="entry.309592236",sel=document.getElementById("src"),ref="";
   try{ref=(new URLSearchParams(location.search).get("ref")||"").slice(0,30).replace(/[^\w-]/g,"")}catch(e){}
   try{var seg=location.pathname.replace(/^\/+|\/+$/g,"").split("/")[0].toLowerCase();if(!ref&&/^[a-z0-9-]{1,30}$/.test(seg)&&seg!=="index")ref=seg}catch(e){}
-  if(ref==="yt"||/short/i.test(ref))sel.value="YouTube Shorts";else if(/trailer/i.test(ref))sel.value="YouTube trailer";
+  if(ref==="yt"||/short/i.test(ref))sel.value="YouTube Shorts";else if(/trailer/i.test(ref))sel.value="YouTube trailer";else if(ref==="f")sel.value="A friend";
   // The switch only takes effect from midnight IST on launch day, so setting it early does no harm.
   var LIVE=/^https:\/\//.test(DOWNLOAD)&&Date.now()>=Date.parse("2026-12-20T00:00:00+05:30");
   if(LIVE){
@@ -153,8 +154,20 @@ footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify
     a.style.cssText="display:inline-block;margin:6px 0 16px;padding:15px 24px;background:var(--green);color:#fff;border-radius:8px;font-weight:600;text-decoration:none";
     f.parentNode.insertBefore(a,f);
     document.querySelector(".eyebrow").textContent="Free Windows 11 app \u00b7 Out now";
-    go.textContent="Email me the link";note.textContent="On your phone? Leave your email and open the link on your PC.";
-    var dn=document.querySelector("#done p");if(dn)dn.textContent="Check your inbox on your PC for the download link.";
+    var phone=/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);
+    if(phone){
+      // nobody emails the link automatically after launch, so a phone visitor sends it to themselves instead
+      var s=document.createElement("button");s.type="button";s.textContent="Send the link to my PC";s.id="share";
+      s.style.cssText="display:block;margin:0 0 16px";f.parentNode.insertBefore(s,f);
+      s.addEventListener("click",function(){
+        var u=location.origin+"/",t="Vow for Windows, free: "+u;
+        if(navigator.share){navigator.share({title:"Vow",text:"Vow for Windows, free",url:u}).catch(function(){});}
+        else if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){s.textContent="Link copied. Paste it into a chat with yourself."});}
+      });
+      a.style.display="none";
+    }
+    go.textContent="Join the email list";note.textContent=phone?"Vow runs on Windows PCs. Send the link to yourself and open it there.":"One email when there is news. Nothing else.";
+    var dn=document.querySelector("#done p");if(dn)dn.textContent="Thanks. Download Vow on your PC from this page.";
   }
   var pl=document.getElementById("play");
   pl.addEventListener("click",function(){pl.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/suXsZNDrNwY?autoplay=1&rel=0" title="Vow trailer" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';pl.style.cursor="default"});
@@ -170,7 +183,7 @@ footer{padding:34px 0 44px;font-size:14px;color:var(--mute);display:flex;justify
     var where=[sel.value,ref?"ref="+ref:""].filter(Boolean).join(" | ");if(where)b.append(SRC,where);
     fetch(FORM,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:b.toString()})
       .then(function(){try{localStorage.setItem("vow_waitlist","1")}catch(e){}show()})
-      .catch(function(){go.disabled=false;go.textContent=LIVE?"Email me the link":"Join the free waitlist";msg.textContent="Something went wrong. Try again."});
+      .catch(function(){go.disabled=false;go.textContent=LIVE?"Join the email list":"Join the free waitlist";msg.textContent="Something went wrong. Try again."});
   });
 })();
 </script>
